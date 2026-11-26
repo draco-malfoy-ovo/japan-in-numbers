@@ -1,0 +1,305 @@
+/* Japan in Numbers — portal stylesheet.
+   Palette: ink navy, warm paper, vermillion (shu-iro) accent, muted gold.
+   Type: system stacks only, so the site needs no font files. */
+
+:root {
+  --ink: #17233b;
+  --ink-soft: #43506b;
+  --paper: #faf8f4;
+  --card: #ffffff;
+  --line: #e3ddd2;
+  --accent: #bc3f2a;
+  --accent-deep: #93301f;
+  --gold: #b98a2f;
+  --teal: #2e6f6a;
+  --slate: #7a8699;
+  --shadow: 0 1px 2px rgba(23, 35, 59, .06), 0 8px 24px rgba(23, 35, 59, .06);
+  --radius: 14px;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "Avenir Next", "Segoe UI", "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, system-ui, sans-serif;
+  font-size: 16px;
+  line-height: 1.55;
+}
+
+/* ---------- header ---------- */
+
+.site-head {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .6rem 1.4rem;
+  padding: .7rem clamp(1rem, 4vw, 2.5rem);
+  background: rgba(250, 248, 244, .94);
+  border-bottom: 1px solid var(--line);
+  backdrop-filter: blur(6px);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: .65rem;
+  text-decoration: none;
+  color: var(--ink);
+}
+
+.brand-disc {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: inset 0 0 0 3px var(--paper), 0 0 0 1px var(--line);
+  flex: none;
+}
+
+.brand-text { display: flex; flex-direction: column; line-height: 1.15; }
+.brand-name { font-weight: 700; font-size: 1.12rem; letter-spacing: .01em; }
+.brand-sub { font-size: .72rem; text-transform: uppercase; letter-spacing: .16em; color: var(--ink-soft); }
+
+.site-nav { display: flex; flex-wrap: wrap; gap: .2rem; margin-left: auto; }
+
+.site-nav a {
+  padding: .42rem .8rem;
+  border-radius: 999px;
+  color: var(--ink-soft);
+  text-decoration: none;
+  font-size: .94rem;
+  font-weight: 600;
+}
+
+.site-nav a:hover { color: var(--ink); background: #f0eadf; }
+.site-nav a.active { color: #fff; background: var(--ink); }
+
+/* ---------- layout ---------- */
+
+.view {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: clamp(1.2rem, 3.5vw, 2.4rem) clamp(1rem, 4vw, 2.5rem) 3rem;
+}
+
+.hero { margin-bottom: 1.6rem; }
+
+.hero-kicker {
+  margin: 0 0 .3rem;
+  font-size: .78rem;
+  font-weight: 700;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.hero h1 {
+  margin: 0 0 .5rem;
+  font-size: clamp(1.9rem, 4.6vw, 3rem);
+  line-height: 1.12;
+  letter-spacing: -.01em;
+}
+
+.hero p.lede { margin: 0; max-width: 46rem; color: var(--ink-soft); font-size: 1.06rem; }
+
+h2.section-title {
+  margin: 2.2rem 0 .9rem;
+  font-size: 1.35rem;
+  display: flex;
+  align-items: baseline;
+  gap: .6rem;
+}
+
+h2.section-title .section-note { font-size: .85rem; font-weight: 500; color: var(--slate); }
+
+/* ---------- KPI cards ---------- */
+
+.kpis {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: .9rem;
+  margin: 1.4rem 0 .4rem;
+}
+
+.kpi {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 1rem 1.05rem .85rem;
+  box-shadow: var(--shadow);
+}
+
+.kpi .kpi-label { font-size: .76rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-soft); }
+.kpi .kpi-value { font-size: 1.62rem; font-weight: 750; line-height: 1.15; margin: .25rem 0 .1rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.kpi .kpi-value small { font-size: .95rem; font-weight: 600; color: var(--ink-soft); }
+.kpi .kpi-delta { font-size: .85rem; color: var(--ink-soft); }
+.kpi .kpi-delta b { color: var(--accent-deep); }
+.kpi .kpi-delta b.good { color: var(--teal); }
+
+/* ---------- panels & charts ---------- */
+
+.panel {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 1.15rem 1.25rem 1rem;
+  margin: 1.1rem 0;
+}
+
+.panel h3 { margin: 0 0 .2rem; font-size: 1.08rem; }
+.panel .panel-sub { margin: 0 0 .7rem; color: var(--ink-soft); font-size: .92rem; }
+.panel .source { margin: .65rem 0 0; font-size: .78rem; color: var(--slate); }
+
+.chart { width: 100%; height: auto; display: block; }
+.chart text { font-family: inherit; }
+.chart .axis { stroke: var(--line); stroke-width: 1; }
+.chart .grid { stroke: #efe9dd; stroke-width: 1; }
+.chart .tick { fill: var(--slate); font-size: 11px; }
+.chart .line-main { fill: none; stroke: var(--accent); stroke-width: 2.6; stroke-linejoin: round; stroke-linecap: round; }
+.chart .area-main { fill: var(--accent); opacity: .1; }
+.chart .line-alt { fill: none; stroke: var(--teal); stroke-width: 2.4; stroke-linejoin: round; stroke-linecap: round; }
+.chart .bar-pos { fill: var(--teal); }
+.chart .bar-neg { fill: var(--accent); }
+.chart .annot { fill: var(--ink-soft); font-size: 11.5px; font-weight: 600; }
+.chart .hover-dot { fill: var(--ink); stroke: #fff; stroke-width: 2; }
+.chart .hover-line { stroke: var(--ink-soft); stroke-width: 1; stroke-dasharray: 3 3; opacity: .6; }
+
+.chart-tip {
+  position: absolute;
+  pointer-events: none;
+  background: var(--ink);
+  color: #fff;
+  font-size: .8rem;
+  padding: .3rem .55rem;
+  border-radius: 8px;
+  opacity: 0;
+  transition: opacity .12s;
+  white-space: nowrap;
+  z-index: 5;
+}
+
+.chart-wrap { position: relative; }
+
+.duo {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.1rem;
+  margin: 1.1rem 0;
+}
+
+.duo .panel { margin: 0; }
+
+@media (max-width: 760px) {
+  .duo { grid-template-columns: 1fr; }
+}
+
+.legend { display: flex; flex-wrap: wrap; gap: .4rem 1.1rem; font-size: .85rem; color: var(--ink-soft); margin: .4rem 0 .2rem; }
+.legend .swatch { display: inline-block; width: .72rem; height: .72rem; border-radius: 3px; margin-right: .35rem; vertical-align: -1px; }
+
+/* controls */
+
+.seg {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: .3rem;
+  background: #f0eadf;
+  border-radius: 999px;
+  padding: .28rem;
+  margin: .2rem 0 .6rem;
+}
+
+.seg button {
+  border: 0;
+  background: transparent;
+  padding: .34rem .85rem;
+  border-radius: 999px;
+  font: inherit;
+  font-size: .88rem;
+  font-weight: 600;
+  color: var(--ink-soft);
+  cursor: pointer;
+}
+
+.seg button:hover { color: var(--ink); }
+.seg button[aria-pressed="true"] { background: var(--ink); color: #fff; }
+
+/* ---------- facts & prose ---------- */
+
+.facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: .9rem;
+  margin: 1.1rem 0;
+}
+
+.fact {
+  border-left: 3px solid var(--gold);
+  background: var(--card);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  border-top: 1px solid var(--line);
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  padding: .9rem 1.05rem;
+}
+
+.fact h4 { margin: 0 0 .3rem; font-size: .98rem; }
+.fact p { margin: 0; font-size: .9rem; color: var(--ink-soft); }
+
+.prose { max-width: 46rem; color: var(--ink-soft); }
+.prose strong { color: var(--ink); }
+.prose li { margin: .3rem 0; }
+
+/* ---------- tables ---------- */
+
+.table-scroll { overflow-x: auto; margin: .4rem 0 .2rem; }
+
+table.data {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: .93rem;
+  font-variant-numeric: tabular-nums;
+}
+
+table.data th, table.data td { padding: .5rem .6rem; text-align: right; border-bottom: 1px solid var(--line); }
+table.data th:first-child, table.data td:first-child { text-align: left; }
+table.data thead th { font-size: .78rem; text-transform: uppercase; letter-spacing: .07em; color: var(--ink-soft); border-bottom: 2px solid var(--line); }
+table.data tbody tr:hover { background: #faf5ec; }
+table.data th.sortable { cursor: pointer; user-select: none; }
+table.data th.sortable:hover { color: var(--ink); }
+table.data td.rank { color: var(--slate); width: 2.2rem; }
+table.data .neg { color: var(--accent-deep); }
+table.data .pos { color: var(--teal); }
+table.data tr.highlight td { font-weight: 700; background: #fdf3e7; }
+
+/* ---------- footer ---------- */
+
+.site-foot {
+  border-top: 1px solid var(--line);
+  padding: 1.4rem clamp(1rem, 4vw, 2.5rem) 2.2rem;
+  color: var(--ink-soft);
+  font-size: .88rem;
+  max-width: 1120px;
+  margin: 0 auto;
+}
+
+.site-foot a { color: var(--accent-deep); }
+.foot-note { color: var(--slate); font-size: .8rem; }
+
+/* ---------- small screens ---------- */
+
+@media (max-width: 640px) {
+  .site-head { position: static; }
+  .site-nav { margin-left: 0; }
+  .site-nav a { padding: .34rem .6rem; font-size: .88rem; }
+  .kpi .kpi-value { font-size: 1.55rem; }
+  .panel { padding: .95rem .9rem .8rem; }
+  table.data { font-size: .86rem; }
+}

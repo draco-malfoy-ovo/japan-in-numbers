@@ -14,7 +14,8 @@
 - **All 47 prefectures, one square each.** A tile-grid map (population / five-year change / density) over a complete sortable census table — Tokyo's 14,047,594 down to Tottori's 553,407.
 - **A key finding under every chart**, computed from the same data the chart plots — no figure appears without its source and year.
 - **The discrepancy is explained, not hidden.** The methods page sets out why the 2020 census count (126,146,099) and the WDI mid-year estimate (126.26 million) differ by 0.09%, and which pages use which.
-- **Peers, ranked live.** Japan beside the United States, China, Germany, the United Kingdom, France, South Korea and the world average — pick an indicator and the bars re-rank.
+- **Peers, ranked live.** Japan beside the United States, China, Germany, the United Kingdom, France, South Korea and the world average — pick an indicator and the bars re-rank; a rank strip at the top states Japan's place on each measure (1st of 8 on ageing and longevity, 6th on income per person).
+- **Then ⇄ now, one click.** The headline cards flip between 2024 and 1960 — the same measures at both ends of the story — and the population page derives the dependency ratios from the age shares it plots: 50.7 older people per 100 working-age adults in 2024, against 8.9 in 1960.
 - **Fully interactive, fully offline.** Hoverable charts, switchable ranges and measures, sortable tables; the whole site is hand-written HTML/CSS/JS with zero dependencies.
 
 ## Data sources

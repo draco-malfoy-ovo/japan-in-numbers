@@ -165,3 +165,93 @@ export const COMPARE_METRICS = [
   { key: 'lifeExpectancy', label: 'Life expectancy, years, 2023', format: (v) => v.toFixed(1) + ' yrs' },
   { key: 'population', label: 'Population, 2024', format: (v) => (v / 1e6).toFixed(1) + ' M' },
 ];
+
+// ---------------------------------------------------------------------------
+// Added for the second submission: annual WDI series and the full
+// 47-prefecture census table. Every figure below traces to the same two
+// sources as the rest of the site; nothing above this line was changed.
+
+// Population aged 65 and over, % of total, every year 1960–2024
+// (SP.POP.65UP.TO.ZS). The annual companion to AGE_STRUCTURE: the share
+// has risen every single year in the series.
+export const SHARE65_ANNUAL = [
+  [1960, 5.74], [1961, 5.85], [1962, 5.95], [1963, 6.07], [1964, 6.19],
+  [1965, 6.33], [1966, 6.5], [1967, 6.69], [1968, 6.83], [1969, 6.95],
+  [1970, 7.06], [1971, 7.2], [1972, 7.39], [1973, 7.57], [1974, 7.74],
+  [1975, 7.92], [1976, 8.13], [1977, 8.36], [1978, 8.6], [1979, 8.84],
+  [1980, 9.07], [1981, 9.3], [1982, 9.54], [1983, 9.76], [1984, 10.03],
+  [1985, 10.35], [1986, 10.64], [1987, 10.96], [1988, 11.31], [1989, 11.71],
+  [1990, 12.16], [1991, 12.64], [1992, 13.15], [1993, 13.65], [1994, 14.15],
+  [1995, 14.66], [1996, 15.2], [1997, 15.76], [1998, 16.32], [1999, 16.87],
+  [2000, 17.44], [2001, 18.03], [2002, 18.6], [2003, 19.09], [2004, 19.62],
+  [2005, 20.28], [2006, 20.98], [2007, 21.63], [2008, 22.25], [2009, 22.76],
+  [2010, 23.1], [2011, 23.65], [2012, 24.51], [2013, 25.41], [2014, 26.23],
+  [2015, 26.92], [2016, 27.51], [2017, 27.98], [2018, 28.35], [2019, 28.63],
+  [2020, 28.92], [2021, 29.22], [2022, 29.4], [2023, 29.56], [2024, 29.78]
+];
+
+// Unemployment rate, modelled ILO estimate, % of the labour force,
+// every year 1991–2024 (SL.UEM.TOTL.ZS, the series' full span).
+export const UNEMPLOYMENT_ANNUAL = [
+  [1991, 2.06], [1992, 2.16], [1993, 2.54], [1994, 2.89], [1995, 3.15],
+  [1996, 3.38], [1997, 3.37], [1998, 4.08], [1999, 4.68], [2000, 4.75],
+  [2001, 5.02], [2002, 5.39], [2003, 5.25], [2004, 4.73], [2005, 4.45],
+  [2006, 4.19], [2007, 3.89], [2008, 4], [2009, 5.07], [2010, 5.1],
+  [2011, 4.55], [2012, 4.36], [2013, 4.04], [2014, 3.59], [2015, 3.39],
+  [2016, 3.13], [2017, 2.82], [2018, 2.47], [2019, 2.35], [2020, 2.81],
+  [2021, 2.81], [2022, 2.61], [2023, 2.6], [2024, 2.5]
+];
+
+// All 47 prefectures, Population Census, 1 October 2020: population,
+// residents per km², and population change against the 2015 census (%).
+// col/row/code place each prefecture on the tile-grid map (a schematic:
+// one square per prefecture, laid out roughly where it sits in Japan).
+export const PREFECTURES_ALL = [
+  { name: 'Tokyo', code: 'TKY', col: 7, row: 7, population: 14047594, density: 6403, change: 3.95 },
+  { name: 'Kanagawa', code: 'KNG', col: 6, row: 7, population: 9237337, density: 3823, change: 1.21 },
+  { name: 'Osaka', code: 'OSK', col: 2, row: 7, population: 8837685, density: 4638, change: -0.01 },
+  { name: 'Aichi', code: 'AIC', col: 5, row: 6, population: 7542415, density: 1458, change: 0.78 },
+  { name: 'Saitama', code: 'STM', col: 7, row: 6, population: 7344765, density: 1934, change: 1.15 },
+  { name: 'Chiba', code: 'CHB', col: 8, row: 6, population: 6284480, density: 1218, change: 0.97 },
+  { name: 'Hyogo', code: 'HYG', col: 2, row: 6, population: 5465002, density: 651, change: -1.30 },
+  { name: 'Hokkaido', code: 'HOK', col: 8, row: 0, population: 5224614, density: 63, change: -2.95 },
+  { name: 'Fukuoka', code: 'FKO', col: 1, row: 10, population: 5135214, density: 1030, change: 0.63 },
+  { name: 'Shizuoka', code: 'SZO', col: 5, row: 7, population: 3633202, density: 467, change: -1.84 },
+  { name: 'Ibaraki', code: 'IBR', col: 8, row: 5, population: 2867009, density: 470, change: -1.74 },
+  { name: 'Hiroshima', code: 'HRS', col: 0, row: 7, population: 2799702, density: 330, change: -1.59 },
+  { name: 'Kyoto', code: 'KYT', col: 3, row: 6, population: 2578087, density: 559, change: -1.23 },
+  { name: 'Miyagi', code: 'MYG', col: 7, row: 3, population: 2301996, density: 316, change: -1.38 },
+  { name: 'Niigata', code: 'NGT', col: 5, row: 4, population: 2201272, density: 175, change: -4.50 },
+  { name: 'Nagano', code: 'NGN', col: 5, row: 5, population: 2048011, density: 151, change: -2.46 },
+  { name: 'Gifu', code: 'GIF', col: 4, row: 5, population: 1978742, density: 186, change: -2.65 },
+  { name: 'Gunma', code: 'GNM', col: 6, row: 5, population: 1939110, density: 305, change: -1.74 },
+  { name: 'Tochigi', code: 'TCG', col: 7, row: 5, population: 1933146, density: 302, change: -2.10 },
+  { name: 'Okayama', code: 'OKY', col: 1, row: 7, population: 1888432, density: 265, change: -1.76 },
+  { name: 'Fukushima', code: 'FKS', col: 7, row: 4, population: 1833152, density: 133, change: -4.20 },
+  { name: 'Mie', code: 'MIE', col: 4, row: 7, population: 1770254, density: 307, change: -2.51 },
+  { name: 'Kumamoto', code: 'KUM', col: 1, row: 11, population: 1738301, density: 235, change: -2.72 },
+  { name: 'Kagoshima', code: 'KGS', col: 1, row: 12, population: 1588256, density: 173, change: -3.67 },
+  { name: 'Okinawa', code: 'OKN', col: 0, row: 12, population: 1467480, density: 643, change: 2.32 },
+  { name: 'Shiga', code: 'SHG', col: 4, row: 6, population: 1413610, density: 352, change: 0.03 },
+  { name: 'Yamaguchi', code: 'YGC', col: 0, row: 8, population: 1342059, density: 220, change: -4.48 },
+  { name: 'Ehime', code: 'EHM', col: 1, row: 8, population: 1334841, density: 235, change: -3.68 },
+  { name: 'Nara', code: 'NAR', col: 3, row: 7, population: 1324473, density: 359, change: -2.97 },
+  { name: 'Nagasaki', code: 'NGS', col: 0, row: 11, population: 1312317, density: 318, change: -4.75 },
+  { name: 'Aomori', code: 'AOM', col: 7, row: 1, population: 1237984, density: 128, change: -5.40 },
+  { name: 'Iwate', code: 'IWT', col: 7, row: 2, population: 1210534, density: 79, change: -5.41 },
+  { name: 'Ishikawa', code: 'ISK', col: 3, row: 4, population: 1132526, density: 270, change: -1.89 },
+  { name: 'Oita', code: 'OIT', col: 2, row: 10, population: 1123852, density: 177, change: -3.67 },
+  { name: 'Miyazaki', code: 'MYZ', col: 2, row: 11, population: 1069576, density: 138, change: -3.15 },
+  { name: 'Yamagata', code: 'YMG', col: 6, row: 3, population: 1068027, density: 115, change: -4.89 },
+  { name: 'Toyama', code: 'TYM', col: 4, row: 4, population: 1034814, density: 244, change: -3.01 },
+  { name: 'Akita', code: 'AKT', col: 6, row: 2, population: 959502, density: 82, change: -6.19 },
+  { name: 'Kagawa', code: 'KGW', col: 3, row: 8, population: 950244, density: 506, change: -2.71 },
+  { name: 'Wakayama', code: 'WKY', col: 2, row: 8, population: 922584, density: 195, change: -4.28 },
+  { name: 'Yamanashi', code: 'YMN', col: 6, row: 6, population: 809974, density: 332, change: -3.02 },
+  { name: 'Saga', code: 'SAG', col: 0, row: 10, population: 811442, density: 181, change: -2.62 },
+  { name: 'Fukui', code: 'FKI', col: 3, row: 5, population: 766863, density: 183, change: -2.57 },
+  { name: 'Tokushima', code: 'TKS', col: 4, row: 8, population: 719559, density: 174, change: -4.83 },
+  { name: 'Kochi', code: 'KCH', col: 2, row: 9, population: 691527, density: 97, change: -5.07 },
+  { name: 'Shimane', code: 'SMN', col: 0, row: 6, population: 671126, density: 100, change: -3.32 },
+  { name: 'Tottori', code: 'TTR', col: 1, row: 6, population: 553407, density: 158, change: -3.53 },
+];

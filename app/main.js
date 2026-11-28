@@ -1,11 +1,13 @@
 // main.js — hash router for Japan in Numbers.
-// Routes: #/ overview, #/population, #/economy, #/compare, #/sources.
+// Routes: #/ overview, #/population, #/prefectures, #/economy,
+// #/compare, #/sources. (/prefectures added for the second submission.)
 
-import { renderOverview, renderPopulation, renderEconomy, renderCompare, renderSources } from './views.js';
+import { renderOverview, renderPopulation, renderPrefectures, renderEconomy, renderCompare, renderSources } from './views.js';
 
 const ROUTES = {
   '/': { render: renderOverview, nav: 'overview', title: 'Japan in Numbers — National Statistics Portal' },
   '/population': { render: renderPopulation, nav: 'population', title: 'Population & ageing — Japan in Numbers' },
+  '/prefectures': { render: renderPrefectures, nav: 'prefectures', title: 'Prefectures — Japan in Numbers' },
   '/economy': { render: renderEconomy, nav: 'economy', title: 'Economy — Japan in Numbers' },
   '/compare': { render: renderCompare, nav: 'compare', title: 'Japan & the world — Japan in Numbers' },
   '/sources': { render: renderSources, nav: 'sources', title: 'Sources & methods — Japan in Numbers' },

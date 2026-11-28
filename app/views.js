@@ -7,6 +7,7 @@ import {
   LIFE_EXPECTANCY, FERTILITY, URBAN_SHARE, GDP_TRILLIONS, GDP_PER_CAPITA,
   GDP_GROWTH, INFLATION, ECONOMY_INDICATORS, VITAL_RATES, PREFECTURES,
   PREFECTURE_SMALLEST, CENSUS_TOTAL_2020, PEERS, COMPARE_METRICS, SOURCES,
+  SHARE65_ANNUAL, UNEMPLOYMENT_ANNUAL, PREFECTURES_ALL,
 } from './data.js';
 import { lineChart, stackedShareChart, barChart, hbarChart, enableHover, fmtInt } from './charts.js';
 
@@ -22,6 +23,13 @@ function kpi(label, value, unit, delta) {
 
 function sourceLine(text) {
   return `<p class="source">${text}</p>`;
+}
+
+// A one-line conclusion drawn directly from the chart above it. Every
+// figure in a finding is computed from the same data the chart plots,
+// and the finding names its series and year like every other figure.
+function finding(text) {
+  return `<p class="finding"><strong>Key finding:</strong> ${text}</p>`;
 }
 
 function populationPanel(range) {
@@ -70,6 +78,8 @@ export function renderOverview(el) {
       <button data-range="2010" aria-pressed="false">Since 2010</button>
     </div>
     <div id="pop-chart">${populationPanel('all')}</div>
+    ${finding(`the fall since the 2010 peak totals 4.1 million people by 2024 — a 3.2% decline in
+    fourteen years, with no single year of growth in between (${WDI}, SP.POP.TOTL, 2024).`)}
     ${sourceLine(`Source: ${WDI}, series SP.POP.TOTL (total population). Retrieved 26 November 2026.`)}
   </div>
 
@@ -79,7 +89,7 @@ export function renderOverview(el) {
       the whole population of Ireland, in fourteen years.</p></div>
     <div class="fact"><h4>One in nine lives in Tokyo</h4>
       <p>Tokyo Metropolis counted 14,047,594 residents at the 2020 census — 11.1% of the nation —
-      and it was still growing while 40 of 47 prefectures shrank.</p></div>
+      and it was still growing while 39 of 47 prefectures shrank.</p></div>
     <div class="fact"><h4>Two densities</h4>
       <p>Tokyo packs 6,403 people into each km²; Hokkaido, the largest prefecture, holds 63.
       The national average of 340 hides both extremes.</p></div>
@@ -89,6 +99,8 @@ export function renderOverview(el) {
   <div class="facts">
     <div class="fact"><h4><a href="#/population">Population &amp; ageing →</a></h4>
       <p>Age structure since 1960, births and deaths, life expectancy, and all fifteen largest prefectures.</p></div>
+    <div class="fact"><h4><a href="#/prefectures">Prefectures →</a></h4>
+      <p>All 47 prefectures on one tile map — population, density and five-year change from the 2020 census.</p></div>
     <div class="fact"><h4><a href="#/economy">Economy →</a></h4>
       <p>GDP and income per person since 1960, growth and inflation year by year, trade and jobs.</p></div>
     <div class="fact"><h4><a href="#/compare">Japan &amp; the world →</a></h4>
@@ -122,6 +134,9 @@ export function renderPopulation(el) {
     the teal band (working age) shrinks, and the red band (65 and over) grows five-fold.</p>
     <div class="legend">${AGE_NAMES.map((n, i) => `<span><span class="swatch" style="background:${AGE_COLORS[i]}"></span>${n}</span>`).join('')}</div>
     ${stackedShareChart(ageRows, AGE_COLORS)}
+    ${finding(`the two ends of the pyramid have swapped places — in 1960 children (29.8%) outnumbered the
+    over-65s (5.7%) five to one; by 2024 the 65-and-over share (29.8%) was more than two and a half times
+    the child share (11.4%). The lines crossed in the 1990s (${WDI}, 2024).`)}
     ${sourceLine(`Source: ${WDI}, series SP.POP.0014.TO.ZS, SP.POP.1564.TO.ZS and SP.POP.65UP.TO.ZS. Retrieved 26 November 2026.`)}
   </div>
 
@@ -134,6 +149,8 @@ export function renderPopulation(el) {
         formatY: (v) => v.toFixed(0) + ' yrs', hover: true,
         annotations: [{ x: 2024, y: 84.0, text: '84.0 yrs, 2024', dx: -92, dy: -6 }],
       })}</div>
+      ${finding(`a newborn in 2024 could expect 16.3 more years of life than one in 1960
+      (84.0 against 67.7) — roughly one extra year of life for every four calendar years (${WDI}, SP.DYN.LE00.IN).`)}
       ${sourceLine(`Source: ${WDI}, series SP.DYN.LE00.IN.`)}
     </div>
     <div class="panel">
@@ -145,8 +162,26 @@ export function renderPopulation(el) {
         formatY: (v) => v.toFixed(1), hover: true,
         annotations: [{ x: 2024, y: 1.15, text: '1.15, 2024', dx: -70, dy: -6 }],
       })}</div>
+      ${finding(`fertility has stayed below the 2.1 replacement level since 1975, and the 2024
+      estimate of 1.15 is the lowest value in the series shown (${WDI}, SP.DYN.TFRT.IN).`)}
       ${sourceLine(`Source: ${WDI}, series SP.DYN.TFRT.IN.`)}
     </div>
+  </div>
+
+  <div class="panel">
+    <h3>Sixty-five and over: the share that never stopped rising</h3>
+    <p class="panel-sub">The same story as the age-structure chart, plotted for every year rather than
+    every five. There is no plateau and no reversal anywhere in the 65 years of this series.</p>
+    <div class="chart-wrap">${lineChart({
+      title: 'Share of the population aged 65 and over, 1960 to 2024',
+      series: [{ points: SHARE65_ANNUAL, area: true }],
+      formatY: (v) => v.toFixed(0) + '%', hover: true,
+      annotations: [{ x: 1960, y: 5.74, text: '5.7%, 1960', dx: 8, dy: -6 },
+                    { x: 2024, y: 29.78, text: '29.8%, 2024', dx: -92, dy: -6 }],
+    })}</div>
+    ${finding(`the 65-and-over share has risen in every one of the 65 years in this series —
+    from 5.7% in 1960 to 29.8% in 2024 — without a single year of decline (${WDI}, SP.POP.65UP.TO.ZS).`)}
+    ${sourceLine(`Source: ${WDI}, series SP.POP.65UP.TO.ZS. Retrieved 26 November 2026.`)}
   </div>
 
   <div class="panel">
@@ -174,6 +209,8 @@ export function renderPopulation(el) {
       </tr></thead>
       <tbody></tbody>
     </table></div>
+    ${finding(`these fifteen prefectures alone hold 85.5 million people — 67.8% of the nation —
+    while the other 32 prefectures share the remaining third (${SOURCES.census2020}).`)}
     ${sourceLine(`Source: ${SOURCES.census2020}. Change is against the 2015 census.`)}
   </div>`;
   const tbody = el.querySelector('#pref-table tbody');
@@ -221,6 +258,9 @@ export function renderEconomy(el) {
       annotations: [{ x: 2010, y: 5.81, text: '$5.81 T, 2010', dx: -88, dy: -6 },
                     { x: 2024, y: 4.19, text: '$4.19 T, 2024', dx: -92, dy: 18 }],
     })}</div>
+    ${finding(`in current dollars, the 2024 economy ($4.19 trillion) measures smaller than the
+    economy of 1995 ($5.64 trillion) — the yen did most of that, not output: at purchasing-power
+    parity the 2024 economy was $6.71 trillion (${WDI}, NY.GDP.MKTP.CD and NY.GDP.MKTP.PP.CD).`)}
     ${sourceLine(`Source: ${WDI}, series NY.GDP.MKTP.CD. Retrieved 26 November 2026.`)}
   </div>
 
@@ -234,6 +274,8 @@ export function renderEconomy(el) {
       formatY: (v) => '$' + (v / 1000).toFixed(0) + 'k', hover: true,
       annotations: [{ x: 2024, y: 33797, text: '$33,797, 2024', dx: -96, dy: -6 }],
     })}</div>
+    ${finding(`GDP per person rose about ninety-fold from $519 in 1960 to the $45,378 peak of 2010,
+    then gave back a quarter of it by 2024 ($33,797) as the yen weakened (${WDI}, NY.GDP.PCAP.CD).`)}
     ${sourceLine(`Source: ${WDI}, series NY.GDP.PCAP.CD.`)}
   </div>
 
@@ -246,7 +288,27 @@ export function renderEconomy(el) {
       <button data-ind="inflation" aria-pressed="false">Inflation</button>
     </div>
     <div id="econ-bars"></div>
+    ${finding(`the pandemic contraction of −4.3% in 2020 is the deepest bar in the window, and
+    inflation — negative as recently as 2021 — reached 3.3% in 2023, the fastest of the ten years
+    shown (${WDI}, NY.GDP.MKTP.KD.ZG and FP.CPI.TOTL.ZG).`)}
     ${sourceLine(`Source: ${WDI}, series NY.GDP.MKTP.KD.ZG and FP.CPI.TOTL.ZG.`)}
+  </div>
+
+  <div class="panel">
+    <h3>Unemployment, 1991–2024</h3>
+    <p class="panel-sub">The jobless rate across the whole span of the ILO modelled series: the long
+    climb out of the 1990s asset bubble, the 2009 relapse, and the slow return to near-record lows.</p>
+    <div class="chart-wrap">${lineChart({
+      title: 'Unemployment rate in Japan, 1991 to 2024',
+      series: [{ points: UNEMPLOYMENT_ANNUAL, className: 'line-alt' }],
+      formatY: (v) => v.toFixed(1) + '%', hover: true,
+      annotations: [{ x: 2002, y: 5.39, text: 'Peak: 5.4%, 2002', dx: -104, dy: -6 },
+                    { x: 2024, y: 2.5, text: '2.5%, 2024', dx: -76, dy: 18 }],
+    })}</div>
+    ${finding(`unemployment peaked at 5.4% in 2002, in the hangover from the 1990s asset bubble,
+    and by 2024 had fallen back to 2.5% — among the lowest readings in the series
+    (${WDI}, SL.UEM.TOTL.ZS).`)}
+    ${sourceLine(`Source: ${WDI}, series SL.UEM.TOTL.ZS (ILO modelled estimate). Retrieved 26 November 2026.`)}
   </div>
 
   <div class="panel">
@@ -292,6 +354,9 @@ export function renderCompare(el) {
       ${COMPARE_METRICS.map((m, i) => `<button data-metric="${m.key}" aria-pressed="${i === 0}">${m.label.split(',')[0]}</button>`).join('')}
     </div>
     <div id="compare-bars"></div>
+    ${finding(`Japan ranks first in this set on both ageing and longevity: 29.8% of its people are
+    65 or over (2024) — nearly triple the world average of 10.2% — and life expectancy, at 84.0
+    years (2023), tops the table as well (${WDI}).`)}
     ${sourceLine(`Source: ${WDI}. Life expectancy is 2023, the latest year published for every country shown; other figures are 2024.`)}
   </div>
 
@@ -337,6 +402,175 @@ export function renderCompare(el) {
   });
 }
 
+// --- Prefectures tile-grid map (added for the second submission) ---
+// One square per prefecture, laid out roughly where it sits in Japan
+// (col/row live in data.js). Colour carries the chosen metric; the full
+// figures for every prefecture are in the table below the map.
+
+const TILE_METRICS = {
+  population: {
+    label: 'Population, 2020',
+    format: (p) => fmtInt(p.population),
+    legend: ['0.55 M (Tottori)', '14.0 M (Tokyo)'],
+    bar: 'linear-gradient(90deg,#eef3f1,#2e6f6a)',
+  },
+  change: {
+    label: 'Change 2015–2020',
+    format: (p) => `${p.change >= 0 ? '+' : '−'}${Math.abs(p.change).toFixed(2)}%`,
+    legend: ['−6.19% (Akita)', '+3.95% (Tokyo)'],
+    bar: 'linear-gradient(90deg,#bc3f2a,#f7ecec,#2e6f6a)',
+  },
+  density: {
+    label: 'People per km², 2020',
+    format: (p) => `${fmtInt(p.density)} /km²`,
+    legend: ['63 /km² (Hokkaido)', '6,403 /km² (Tokyo)'],
+    bar: 'linear-gradient(90deg,#eef3f1,#2e6f6a)',
+  },
+};
+
+function lerpColor(a, b, t) {
+  const pa = [1, 3, 5].map((i) => parseInt(a.slice(i, i + 2), 16));
+  const pb = [1, 3, 5].map((i) => parseInt(b.slice(i, i + 2), 16));
+  const c = pa.map((v, i) => Math.round(v + (pb[i] - v) * Math.min(Math.max(t, 0), 1)));
+  return `rgb(${c[0]},${c[1]},${c[2]})`;
+}
+
+// Colour strength 0..1 for a prefecture under a metric, used both for
+// the fill and for picking a readable label colour on top of it.
+function tileStrength(p, metric) {
+  if (metric === 'change') return Math.min(Math.abs(p.change) / (p.change >= 0 ? 3.95 : 6.19), 1);
+  if (metric === 'density') {
+    return (Math.log(p.density) - Math.log(63)) / (Math.log(6403) - Math.log(63));
+  }
+  return Math.sqrt(p.population / 14047594);
+}
+
+function tileFill(p, metric) {
+  if (metric === 'change' && p.change < 0) return lerpColor('#f7ecec', '#bc3f2a', tileStrength(p, metric));
+  return lerpColor('#eef3f1', '#2e6f6a', tileStrength(p, metric));
+}
+
+function tileGrid(metric) {
+  const cell = 62, tile = 56;
+  let out = `<svg class="chart tile-map" viewBox="0 0 ${9 * cell} ${13 * cell}" role="img" aria-label="Tile-grid map of Japan's 47 prefectures, coloured by ${TILE_METRICS[metric].label}">`;
+  for (const p of PREFECTURES_ALL) {
+    const x = p.col * cell + (cell - tile) / 2;
+    const y = p.row * cell + (cell - tile) / 2;
+    const dark = tileStrength(p, metric) <= 0.55;
+    out += `<g class="tile" data-name="${p.name}"><title>${p.name} — ${TILE_METRICS[metric].label}: ${TILE_METRICS[metric].format(p)}</title>` +
+      `<rect x="${x}" y="${y}" width="${tile}" height="${tile}" rx="9" fill="${tileFill(p, metric)}"/>` +
+      `<text x="${x + tile / 2}" y="${y + tile / 2 + 5}" text-anchor="middle" fill="${dark ? '#17233b' : '#ffffff'}">${p.code}</text></g>`;
+  }
+  return out + '</svg>';
+}
+
+export function renderPrefectures(el) {
+  el.innerHTML = `
+  <section class="hero">
+    <p class="hero-kicker">Prefectures · Census 2020</p>
+    <h1>Forty-seven prefectures, one square each</h1>
+    <p class="lede">A tile map trades geographic accuracy for legibility: every prefecture gets the
+    same size square, placed roughly where it sits in Japan, so Tottori (553,407 people) is exactly
+    as visible as Tokyo (14,047,594). Switch the measure, hover a square, or sort the full table.</p>
+  </section>
+
+  <div class="panel">
+    <h3>Japan as a tile map</h3>
+    <p class="panel-sub">Colour shows the selected measure for the census of 1 October 2020.
+    Hokkaido is the lone square at the top; Okinawa sits apart at the bottom left, as it does on the map.</p>
+    <div class="seg" role="group" aria-label="Map measure">
+      <button data-metric="population" aria-pressed="true">Population</button>
+      <button data-metric="change" aria-pressed="false">Change 2015–2020</button>
+      <button data-metric="density" aria-pressed="false">Density</button>
+    </div>
+    <div id="tile-holder">${tileGrid('population')}</div>
+    <p class="tile-readout" id="tile-readout"></p>
+    <div class="tile-legend"><span id="tile-leg-lo"></span><span class="bar" id="tile-leg-bar"></span><span id="tile-leg-hi"></span></div>
+    ${finding(`one resident in four lives in just three prefectures — Tokyo, Kanagawa and Osaka
+    together hold 25.5% of the nation — and the seven largest hold 46.6%, while the smallest,
+    Tottori, counts 553,407 (${SOURCES.census2020}).`)}
+    ${sourceLine(`Source: ${SOURCES.census2020}. Tile layout is schematic, not geographic.`)}
+  </div>
+
+  <div class="panel">
+    <h3>All 47 prefectures</h3>
+    <p class="panel-sub">Population at the census of 1 October 2020, when Japan counted ${fmtInt(CENSUS_TOTAL_2020)} residents.
+    Click a column heading to sort.</p>
+    <div class="table-scroll"><table class="data" id="pref47-table">
+      <thead><tr>
+        <th>#</th>
+        <th class="sortable" data-key="name">Prefecture</th>
+        <th class="sortable" data-key="population">Population, 2020</th>
+        <th>Share of nation</th>
+        <th class="sortable" data-key="density">People per km²</th>
+        <th class="sortable" data-key="change">Change 2015–2020</th>
+      </tr></thead>
+      <tbody></tbody>
+    </table></div>
+    ${sourceLine(`Source: ${SOURCES.census2020}. Change and density are against the 2015 census and official prefectural areas.`)}
+  </div>
+
+  <div class="facts">
+    <div class="fact"><h4>Fastest fall: Akita</h4>
+      <p>Akita lost 6.19% of its people between the 2015 and 2020 censuses — the steepest fall of
+      any prefecture — and Iwate (−5.41%) and Aomori (−5.40%) followed close behind.</p></div>
+    <div class="fact"><h4>The two risers</h4>
+      <p>Only Tokyo (+3.95%) and Okinawa (+2.32%) grew by more than 2%; six more prefectures grew
+      by less than that, and every other prefecture shrank.</p></div>
+    <div class="fact"><h4>Emptiest square</h4>
+      <p>Hokkaido holds 5,224,614 people at 63 per km² — one hundredth of Tokyo's density —
+      across the largest prefectural area in the country.</p></div>
+  </div>`;
+  const readout = el.querySelector('#tile-readout');
+  const legLo = el.querySelector('#tile-leg-lo');
+  const legHi = el.querySelector('#tile-leg-hi');
+  const legBar = el.querySelector('#tile-leg-bar');
+  function describe(p) {
+    const rank = PREFECTURES_ALL.indexOf(p) + 1;
+    readout.textContent = `${p.name} — population ${fmtInt(p.population)} (rank ${rank} of 47) · ` +
+      `${fmtInt(p.density)} people per km² · ${p.change >= 0 ? '+' : '−'}${Math.abs(p.change).toFixed(2)}% in 2015–2020 · Census 2020`;
+  }
+  function drawMap(metric) {
+    el.querySelector('#tile-holder').innerHTML = tileGrid(metric);
+    legLo.textContent = TILE_METRICS[metric].legend[0];
+    legHi.textContent = TILE_METRICS[metric].legend[1];
+    legBar.style.background = TILE_METRICS[metric].bar;
+    el.querySelectorAll('#tile-holder .tile').forEach((g) => {
+      g.addEventListener('mouseover', () => describe(PREFECTURES_ALL.find((p) => p.name === g.dataset.name)));
+    });
+  }
+  describe(PREFECTURES_ALL[0]);
+  drawMap('population');
+  el.querySelector('.seg').addEventListener('click', (ev) => {
+    const btn = ev.target.closest('button[data-metric]');
+    if (!btn) return;
+    el.querySelectorAll('.seg button').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+    drawMap(btn.dataset.metric);
+  });
+  const tbody = el.querySelector('#pref47-table tbody');
+  let sortKey = 'population';
+  let sortDir = -1;
+  function drawTable() {
+    const rows = [...PREFECTURES_ALL].sort((a, b) => {
+      const va = a[sortKey], vb = b[sortKey];
+      return (typeof va === 'string' ? va.localeCompare(vb) : va - vb) * sortDir;
+    });
+    tbody.innerHTML = rows.map((p) => `<tr>
+      <td class="rank">${PREFECTURES_ALL.indexOf(p) + 1}</td><td>${p.name}</td><td>${fmtInt(p.population)}</td>
+      <td>${(100 * p.population / CENSUS_TOTAL_2020).toFixed(1)}%</td>
+      <td>${fmtInt(p.density)}</td>
+      <td class="${p.change >= 0 ? 'pos' : 'neg'}">${p.change >= 0 ? '+' : '−'}${Math.abs(p.change).toFixed(2)}%</td></tr>`).join('');
+  }
+  drawTable();
+  el.querySelectorAll('#pref47-table th.sortable').forEach((th) => {
+    th.addEventListener('click', () => {
+      if (sortKey === th.dataset.key) sortDir *= -1;
+      else { sortKey = th.dataset.key; sortDir = sortKey === 'name' ? 1 : -1; }
+      drawTable();
+    });
+  });
+}
+
 export function renderSources(el) {
   const rows = [
     ['Total population', 'SP.POP.TOTL', '1960–2024'],
@@ -371,6 +605,29 @@ export function renderSources(el) {
     <p class="prose"><strong>Statistics Bureau of Japan, Population Census</strong> — the prefecture table.
     The census of 1 October 2020 counted 126,146,099 residents; the next census is 2025, so prefecture
     figures remain the 2020 counts until those results are published.</p>
+  </div>
+
+  <div class="panel">
+    <h3>Two counts of the same country — census day and mid-year estimate</h3>
+    <p class="prose">Caution four below, in full. The census of 1 October 2020 counted
+    <strong>126,146,099</strong> residents. The WDI figure for 2020 used in this site's national
+    series is <strong>126.26 million</strong> — 114,901 higher, a gap of 0.09%. Neither is wrong;
+    they answer slightly different questions, in three ways.</p>
+    <ul class="prose">
+      <li><strong>Reference date.</strong> The census freezes the population on one day,
+      1 October. The WDI series, built with the UN Population Division, is a mid-year estimate —
+      the population as of 1 July.</li>
+      <li><strong>Method.</strong> The census is a direct enumeration of everyone usually resident
+      in Japan. The WDI series is assembled from population registers and vital statistics,
+      smoothed and adjusted between censuses, then revised when a new census lands — so WDI
+      values for census years move a little after each count.</li>
+      <li><strong>Which is used where.</strong> Prefecture figures on this site (both prefecture
+      tables and the tile map) are census counts of 1 October 2020, because the census is the
+      only source that counts prefectures directly. The national time series, the 2024 headline
+      figures and the peer-comparison table are WDI, because only WDI provides one consistent
+      annual series back to 1960. Small differences between pages are therefore expected —
+      and each page labels which count it is using.</li>
+    </ul>
   </div>
 
   <div class="panel">

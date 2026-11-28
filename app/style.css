@@ -172,6 +172,30 @@ h2.section-title .section-note { font-size: .85rem; font-weight: 500; color: var
 .chart .hover-dot { fill: var(--ink); stroke: #fff; stroke-width: 2; }
 .chart .hover-line { stroke: var(--ink-soft); stroke-width: 1; stroke-dasharray: 3 3; opacity: .6; }
 
+/* Key-finding line under a chart (added for the second submission). */
+.finding {
+  margin: .75rem 0 0;
+  padding: .55rem .8rem;
+  border-left: 3px solid var(--accent);
+  background: #fdf6ee;
+  border-radius: 0 8px 8px 0;
+  font-size: .93rem;
+  color: var(--ink-soft);
+}
+
+.finding strong { color: var(--accent-deep); }
+
+/* Prefecture tile-grid map (added for the second submission). */
+.tile-map { width: 100%; max-width: 558px; margin: 0 auto; }
+.tile-map rect { stroke: #fff; stroke-width: 1.5; cursor: pointer; }
+.tile-map text { font-size: 13px; font-weight: 700; pointer-events: none; }
+.tile-map .tile:hover rect { stroke: var(--ink); stroke-width: 2.5; }
+
+.tile-readout { margin: .6rem 0 0; font-size: .95rem; font-weight: 600; color: var(--ink); min-height: 1.5em; }
+
+.tile-legend { display: flex; align-items: center; gap: .55rem; font-size: .8rem; color: var(--slate); margin-top: .35rem; }
+.tile-legend .bar { flex: 0 0 150px; height: 10px; border-radius: 5px; background: #eef3f1; }
+
 .chart-tip {
   position: absolute;
   pointer-events: none;

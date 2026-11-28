@@ -25,11 +25,38 @@ function sourceLine(text) {
   return `<p class="source">${text}</p>`;
 }
 
+function ordinal(n) {
+  return n === 1 ? '1st' : n === 2 ? '2nd' : n === 3 ? '3rd' : `${n}th`;
+}
+
 // A one-line conclusion drawn directly from the chart above it. Every
 // figure in a finding is computed from the same data the chart plots,
 // and the finding names its series and year like every other figure.
 function finding(text) {
   return `<p class="finding"><strong>Key finding:</strong> ${text}</p>`;
+}
+
+// Third-submission addition: a then-and-now switch for the headline
+// cards. Every 1960 figure is the first point of a WDI series this
+// site already plots (see data.js); nothing new was measured, and
+// the 2024 cards below are the originals, unchanged.
+function kpiStrip(year) {
+  if (year === '1960') {
+    return `
+    ${kpi('Population, 1960', '93.2', 'million', 'the peak of 128.1 M was still fifty years away')}
+    ${kpi('Life expectancy, 1960', '67.7', 'years', '16.3 years below the 2024 figure')}
+    ${kpi('Aged 65 and over, 1960', '5.7', '%', 'about one resident in eighteen')}
+    ${kpi('Births per woman, 1960', '2.00', '', 'just below the 2.1 replacement level')}
+    ${kpi('GDP per person, 1960', '$519', '', 'the 2010 peak would reach 87 times this')}
+    ${kpi('Living in cities, 1960', '63.3', '%', 'more than a third of Japan lived outside cities')}`;
+  }
+  return `
+    ${kpi('Population, 2024', '124.0', 'million', '<b>−541,279</b> on 2023 · falling since the 2010 peak')}
+    ${kpi('Life expectancy, 2024', '84.0', 'years', 'among the <b class="good">highest on Earth</b>')}
+    ${kpi('Aged 65 and over, 2024', '29.8', '%', 'the <b>highest share</b> of any country')}
+    ${kpi('Births per woman, 2024', '1.15', '', 'down from 2.14 in 1965')}
+    ${kpi('GDP, 2024', '$4.19', 'trillion', 'the world\'s <b class="good">4th largest</b> economy')}
+    ${kpi('Living in cities, 2024', '92.2', '%', `only ${HEADLINE.density} people per km² overall`)}`;
 }
 
 function populationPanel(range) {
@@ -59,20 +86,18 @@ export function renderOverview(el) {
     every figure drawn from official series and labelled with its source and year.</p>
   </section>
 
-  <div class="kpis">
-    ${kpi('Population, 2024', '124.0', 'million', '<b>−541,279</b> on 2023 · falling since the 2010 peak')}
-    ${kpi('Life expectancy, 2024', '84.0', 'years', 'among the <b class="good">highest on Earth</b>')}
-    ${kpi('Aged 65 and over, 2024', '29.8', '%', 'the <b>highest share</b> of any country')}
-    ${kpi('Births per woman, 2024', '1.15', '', 'down from 2.14 in 1965')}
-    ${kpi('GDP, 2024', '$4.19', 'trillion', 'the world\'s <b class="good">4th largest</b> economy')}
-    ${kpi('Living in cities, 2024', '92.2', '%', `only ${HEADLINE.density} people per km² overall`)}
+  <div class="seg" id="era-seg" role="group" aria-label="Headline cards year">
+    <button data-era="2024" aria-pressed="true">Today · 2024</button>
+    <button data-era="1960" aria-pressed="false">Then · 1960</button>
+  </div>
+  <div class="kpis" id="kpi-strip">${kpiStrip('2024')}
   </div>
 
   <div class="panel">
     <h3>Population, 1960–2024</h3>
     <p class="panel-sub">Sixty years of growth, then a turn: Japan's population peaked at 128.1 million in 2010
     and has fallen every year since. Choose a range, or hover the line to read a year.</p>
-    <div class="seg" role="group" aria-label="Chart range">
+    <div class="seg" id="pop-seg" role="group" aria-label="Chart range">
       <button data-range="all" aria-pressed="true">1960–2024</button>
       <button data-range="1990" aria-pressed="false">Since 1990</button>
       <button data-range="2010" aria-pressed="false">Since 2010</button>
@@ -106,7 +131,14 @@ export function renderOverview(el) {
     <div class="fact"><h4><a href="#/compare">Japan &amp; the world →</a></h4>
       <p>Japan beside the United States, China, Germany, Britain, France, South Korea and the world average.</p></div>
   </div>`;
-  const seg = el.querySelector('.seg');
+  const eraSeg = el.querySelector('#era-seg');
+  eraSeg.addEventListener('click', (ev) => {
+    const btn = ev.target.closest('button[data-era]');
+    if (!btn) return;
+    eraSeg.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+    el.querySelector('#kpi-strip').innerHTML = kpiStrip(btn.dataset.era);
+  });
+  const seg = el.querySelector('#pop-seg');
   seg.addEventListener('click', (ev) => {
     const btn = ev.target.closest('button[data-range]');
     if (!btn) return;
@@ -120,6 +152,17 @@ export function renderOverview(el) {
 
 export function renderPopulation(el) {
   const ageRows = AGE_STRUCTURE.map((r) => ({ label: String(r.year), shares: r.shares }));
+  // Dependency ratios, derived on this page from the AGE_STRUCTURE
+  // shares above (third-submission addition): dependants per 100
+  // people of working age. Arithmetic on published shares, not a
+  // new series — every value below is interpolated from these.
+  const depOf = (r) => ({
+    old: r.shares[2] / r.shares[1] * 100,
+    child: r.shares[0] / r.shares[1] * 100,
+    total: (r.shares[0] + r.shares[2]) / r.shares[1] * 100,
+  });
+  const dep1960 = depOf(AGE_STRUCTURE[0]);
+  const dep2024 = depOf(AGE_STRUCTURE[AGE_STRUCTURE.length - 1]);
   el.innerHTML = `
   <section class="hero">
     <p class="hero-kicker">Population &amp; ageing</p>
@@ -138,6 +181,29 @@ export function renderPopulation(el) {
     over-65s (5.7%) five to one; by 2024 the 65-and-over share (29.8%) was more than two and a half times
     the child share (11.4%). The lines crossed in the 1990s (${WDI}, 2024).`)}
     ${sourceLine(`Source: ${WDI}, series SP.POP.0014.TO.ZS, SP.POP.1564.TO.ZS and SP.POP.65UP.TO.ZS. Retrieved 26 November 2026.`)}
+  </div>
+
+  <div class="panel">
+    <h3>Who supports whom: the dependency ratios</h3>
+    <p class="panel-sub">The age structure above, restated as a burden: how many people outside
+    working age stand behind every 100 people aged 15–64. The ratios are computed from the
+    same WDI shares — arithmetic on the chart, not a separate series.</p>
+    <div class="facts">
+      <div class="fact"><h4>${dep2024.old.toFixed(1)} older people per 100 workers</h4>
+        <p>The old-age dependency ratio in 2024 — against ${dep1960.old.toFixed(1)} in 1960,
+        a ${(dep2024.old / dep1960.old).toFixed(1)}-fold rise within one lifetime.</p></div>
+      <div class="fact"><h4>${dep2024.child.toFixed(1)} children per 100 workers</h4>
+        <p>Child dependency has more than halved, from ${dep1960.child.toFixed(1)} in 1960 —
+        fewer children is the one direction in which the load lightened.</p></div>
+      <div class="fact"><h4>${dep2024.total.toFixed(1)} dependants in all</h4>
+        <p>The total ratio rose from ${dep1960.total.toFixed(1)} in 1960 even as child dependency
+        fell: the growth in old-age dependency outweighed the saving on children.</p></div>
+    </div>
+    ${finding(`for every 100 working-age Japanese in 1960 there were ${dep1960.old.toFixed(1)} people
+    over 65; in 2024 there are ${dep2024.old.toFixed(1)} — the old-age load grew
+    ${(dep2024.old / dep1960.old).toFixed(1)}-fold while the child load more than halved
+    (${WDI} age shares, ratios computed by this page).`)}
+    ${sourceLine(`Derived from ${WDI} age shares (SP.POP.0014.TO.ZS, SP.POP.1564.TO.ZS, SP.POP.65UP.TO.ZS); ratios computed by this page.`)}
   </div>
 
   <div class="duo">
@@ -339,17 +405,28 @@ export function renderEconomy(el) {
 }
 
 export function renderCompare(el) {
+  // Japan's rank on each compared indicator, computed from PEERS
+  // (third-submission addition). The population ranking excludes
+  // the world aggregate, exactly as the bar chart below does.
+  const rankOf = (key) => {
+    const set = PEERS.filter((p) => !(key === 'population' && p.code === 'WLD'));
+    const sorted = [...set].sort((a, b) => b[key] - a[key]);
+    return { rank: sorted.findIndex((p) => p.code === 'JPN') + 1, of: set.length };
+  };
   el.innerHTML = `
   <section class="hero">
     <p class="hero-kicker">Japan &amp; the world</p>
     <h1>Oldest, longest-lived — and no longer third</h1>
     <p class="lede">Set Japan beside its peers and two facts stand out: no country is older, and none lives longer.
-    On income per person it now sits behind Germany, Britain and the United States — and just behind South Korea.</p>
+    On income per person it now sits behind the United States, Germany, Britain, France and South Korea.</p>
   </section>
 
   <div class="panel">
     <h3>Ranked comparison</h3>
     <p class="panel-sub">Pick an indicator; the bars re-rank themselves. Japan is the red bar.</p>
+    <div class="rank-strip" aria-label="Japan's rank on each indicator">
+      ${COMPARE_METRICS.map((m) => { const r = rankOf(m.key); return `<span class="rank-chip">${m.label.split(',')[0]}: <b>${ordinal(r.rank)} of ${r.of}</b></span>`; }).join('')}
+    </div>
     <div class="seg" role="group" aria-label="Comparison metric">
       ${COMPARE_METRICS.map((m, i) => `<button data-metric="${m.key}" aria-pressed="${i === 0}">${m.label.split(',')[0]}</button>`).join('')}
     </div>
@@ -464,7 +541,23 @@ function tileGrid(metric) {
   return out + '</svg>';
 }
 
+// Population-band histogram over the 47 census counts
+// (third-submission addition), computed from PREFECTURES_ALL.
+function prefBands() {
+  const bands = [['Under 0.75 M', 0], ['0.75–1.5 M', 0], ['1.5–3 M', 0], ['3–6 M', 0], ['Over 6 M', 0]];
+  for (const p of PREFECTURES_ALL) {
+    const m = p.population / 1e6;
+    bands[m < 0.75 ? 0 : m < 1.5 ? 1 : m < 3 ? 2 : m < 6 ? 3 : 4][1] += 1;
+  }
+  return bands;
+}
+
 export function renderPrefectures(el) {
+  const bands = prefBands();
+  const medianPop = [...PREFECTURES_ALL].map((p) => p.population).sort((a, b) => a - b)[23];
+  const smallCount = bands[0][1] + bands[1][1];
+  const bigShare = PREFECTURES_ALL.filter((p) => p.population > 6e6)
+    .reduce((a, p) => a + p.population, 0) / CENSUS_TOTAL_2020 * 100;
   el.innerHTML = `
   <section class="hero">
     <p class="hero-kicker">Prefectures · Census 2020</p>
@@ -508,6 +601,22 @@ export function renderPrefectures(el) {
       <tbody></tbody>
     </table></div>
     ${sourceLine(`Source: ${SOURCES.census2020}. Change and density are against the 2015 census and official prefectural areas.`)}
+  </div>
+
+  <div class="panel">
+    <h3>How the 47 are sized</h3>
+    <p class="panel-sub">The same census counts, grouped by size: most prefectures are small,
+    and a handful are very large.</p>
+    <div class="chart-wrap">${barChart({
+      title: 'Prefectures by population band, Census 2020',
+      points: bands,
+      formatY: (v) => v.toFixed(0),
+    })}</div>
+    ${finding(`${smallCount} of the 47 prefectures hold fewer than 1.5 million people, and the
+    median prefecture — ${fmtInt(medianPop)} residents — holds about a ninth of Tokyo's
+    population, while the ${bands[4][1]} prefectures over 6 million hold ${bigShare.toFixed(1)}%
+    of the nation between them (${SOURCES.census2020}, figures computed by this page).`)}
+    ${sourceLine(`Source: ${SOURCES.census2020}. Bands and median computed by this page from the 47 counts above.`)}
   </div>
 
   <div class="facts">

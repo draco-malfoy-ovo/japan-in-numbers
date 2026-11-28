@@ -327,3 +327,11 @@ table.data tr.highlight td { font-weight: 700; background: #fdf3e7; }
   .panel { padding: .95rem .9rem .8rem; }
   table.data { font-size: .86rem; }
 }
+
+/* ---------- rank strip (third submission) ---------- */
+.rank-strip { display: flex; flex-wrap: wrap; gap: .45rem; margin: .1rem 0 .8rem; }
+.rank-chip {
+  border: 1px solid var(--line); border-radius: 999px; background: var(--paper);
+  padding: .28rem .75rem; font-size: .85rem; color: var(--ink-soft);
+}
+.rank-chip b { color: var(--accent-deep); }
